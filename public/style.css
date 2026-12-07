@@ -1,0 +1,103 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f5f7ff;
+    color: #1a1a1a;
+    padding: 50px 0;
+}
+
+main {
+    width: 90%;
+    max-width: 420px;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(47, 79, 255, 0.08);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.selects {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.5px solid #2f4fff;
+    border-radius: 12px;
+    background: #fff;
+    color: #222;
+    font-size: 15px;
+    outline: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+select:hover {
+    background: #f8f9ff;
+}
+
+select:focus-visible {
+    box-shadow: 0 0 0 4px rgba(47, 79, 255, 0.12);
+}
+
+.botao {
+    width: 100%;
+    margin-top: 10px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #2f4fff;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    background: #203de0;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 25px 0;
+    }
+
+    main {
+        padding: 25px;
+    }
+}
