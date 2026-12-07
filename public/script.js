@@ -41,8 +41,7 @@ function atualizarMensagem() {
   const apostila = apostilas.find((a) => String(a.id) === selectApostila.value);
   mensagem.textContent =
     "Assunto e página(s) da apostila utilizadas na aula de hoje:\n\n" +
-    `*Apostila ${numeroDaApostila(apostila)} - ${apostila.nome}*\n` +
-    `*${nomeDaAula(aula.aula)} | Página(s) ${aula["página"]}*`;
+    `*${nomeDaAula(aula.aula)} | Página(s) ${aula["página"]}* da apostila *${numeroDaApostila(apostila)} - ${apostila.nome}*`;
   botao.disabled = false;
 }
 
