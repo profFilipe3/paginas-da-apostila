@@ -92,6 +92,28 @@ button:active {
     transform: scale(0.98);
 }
 
+button:disabled,
+button:disabled:hover {
+    background: #2f4fff;
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.mensagem {
+    padding: 16px;
+    border: 1.5px solid #e1e6ff;
+    border-radius: 12px;
+    background: #f8f9ff;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
+.mensagem:empty {
+    display: none;
+}
+
 @media (max-width: 480px) {
     body {
         padding: 25px 0;

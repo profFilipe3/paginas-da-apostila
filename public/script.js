@@ -1,14 +1,13 @@
-// Frontend e API ficam no mesmo projeto da Vercel, então a URL é relativa
-const API_URL = "";
-
 const selectApostila = document.querySelector("select#apostila");
-const selectPagina = document.querySelector("select#pagina");
-const selectTurma = document.querySelector("select#turma");
-const botao = document.querySelector("button");
+const selectAula = document.querySelector("select#aula");
+const mensagem = document.querySelector("#mensagem");
+const botao = document.querySelector("#copiar");
 
-async function get(caminho) {
-  const resp = await fetch(`${API_URL}${caminho}`);
-  if (!resp.ok) throw new Error((await resp.json()).erro || "Erro na requisição");
+let aulas = [];
+
+async function buscar(caminho) {
+  const resp = await fetch(caminho);
+  if (!resp.ok) throw new Error("Falha na requisição");
   return resp.json();
 }
 
@@ -22,45 +21,52 @@ function preencher(select, itens, texto) {
   }
 }
 
-async function carregarPaginas() {
-  if (!selectApostila.value) return;
-  const paginas = await get(`/api/paginas?apostila=${selectApostila.value}`);
-  preencher(selectPagina, paginas, (p) => `Página ${p["página"]}`);
+function nomeDaAula(aula) {
+  const i = aula.indexOf("- ");
+  return i === -1 ? aula.trim() : aula.slice(i + 2).trim();
+}
+
+function atualizarMensagem() {
+  const aula = aulas.find((a) => String(a.id) === selectAula.value);
+  if (!aula) {
+    mensagem.textContent = "";
+    botao.disabled = true;
+    return;
+  }
+  mensagem.textContent =
+    "Assunto e página(s) da apostila utilizadas na aula de hoje:\n\n" +
+    `*${nomeDaAula(aula.aula)} | Página(s) ${aula["página"]}*`;
+  botao.disabled = false;
+}
+
+async function carregarAulas() {
+  aulas = selectApostila.value ? await buscar(`/api/aulas?apostila=${selectApostila.value}`) : [];
+  preencher(selectAula, aulas, (a) => a.aula);
+  atualizarMensagem();
 }
 
 async function iniciar() {
   try {
-    const [apostilas, turmas] = await Promise.all([get("/api/apostilas"), get("/api/turmas")]);
+    const apostilas = await buscar("/api/apostilas");
     preencher(selectApostila, apostilas, (a) => a.nome);
-    preencher(selectTurma, turmas, (t) => t.nome);
-    await carregarPaginas();
-  } catch (e) {
-    alert("Não foi possível carregar os dados: " + e.message);
+    await carregarAulas();
+  } catch {
+    mensagem.textContent = "Não foi possível carregar os dados.";
   }
 }
 
-selectApostila.addEventListener("change", carregarPaginas);
+selectApostila.addEventListener("change", carregarAulas);
+selectAula.addEventListener("change", atualizarMensagem);
 
 botao.addEventListener("click", async () => {
+  let texto = "Mensagem copiada!";
   try {
-    const resp = await fetch(`${API_URL}/api/mensagem`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        apostila: selectApostila.value,
-        pagina: selectPagina.value,
-        turma: selectTurma.value,
-      }),
-    });
-    const dados = await resp.json();
-    if (!resp.ok) throw new Error(dados.erro);
-
-    // Aqui você decide o que fazer com a mensagem. Exemplo: copiar para a área de transferência
-    await navigator.clipboard.writeText(dados.mensagem);
-    alert("Mensagem copiada:\n\n" + dados.mensagem);
-  } catch (e) {
-    alert("Erro: " + e.message);
+    await navigator.clipboard.writeText(mensagem.textContent);
+  } catch {
+    texto = "Não foi possível copiar";
   }
+  botao.textContent = texto;
+  setTimeout(() => (botao.textContent = "Copiar mensagem"), 2000);
 });
 
 iniciar();
